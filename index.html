@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعدي الذكي للدراسة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'cairo': ['Cairo', 'sans-serif'] },
+                    animation: { 'fade-in': 'fadeIn 0.5s ease-out', 'slide-in-up': 'slideInUp 0.5s ease-out' },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+                        slideInUp: { '0%': { transform: 'translateY(20px)', opacity: 0 }, '100%': { transform: 'translateY(0)', opacity: 1 } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'sans-serif'; background-color: #0f172a; color: #e2e8f0; }
+        .step-card { background-color: #1e293b; border: 1px solid #334155; }
+        .btn-primary { background-color: #3b82f6; color: white; transition: background-color: 0.3s; }
+        .btn-primary:hover { background-color: #2563eb; }
+        .btn-secondary { background-color: #475569; color: white; transition: background-color: 0.3s; }
+        .btn-secondary:hover { background-color: #334155; }
+        .option-card { cursor: pointer; background-color: #334155; border: 1px solid #475569; transition: all 0.2s ease-in-out; }
+        .option-card:hover, .option-card.selected { background-color: #475569; border-color: #3b82f6; transform: translateY(-2px); }
+        .tool-tag { background-color: rgba(59, 130, 246, 0.2); color: #93c5fd; font-size: 0.7rem; padding: 2px 6px; border-radius: 9999px; }
+        .loader { border: 4px solid #475569; border-top: 4px solid #3b82f6; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="app" class="max-w-3xl mx-auto">
+
+        <!-- Header -->
+        <header class="text-center mb-8 animate-fade-in">
+            <h1 class="text-3xl md:text-4xl font-bold text-white"><span class="text-blue-400">مساعدي الذكي</span> للدراسة</h1>
+            <p class="text-slate-400 mt-2">رحلتك الدراسية تبدأ من هنا</p>
+        </header>
+        
+        <!-- Step Welcome -->
+        <div id="step-welcome" class="text-center animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-4 text-white">أهلاً بك في مساعدك الذكي للدراسة</h2>
+                <p class="text-slate-300 mb-6">رحلتك نحو مذاكرة أذكى تبدأ الآن. هل أنت مستعد؟</p>
+                <button onclick="goToStep('step-1')" class="btn-primary font-bold py-3 px-8 rounded-lg text-lg">ابدأ الرحلة</button>
+            </div>
+        </div>
+
+        <!-- Step 1: Initial Choice -->
+        <div id="step-1" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">كيف نبدأ؟</h2>
+                <div class="space-y-4">
+                    <div onclick="goToStep('step-2')" class="option-card p-5 rounded-lg">
+                        <h3 class="font-bold text-white">معي مصادر للاعتماد عليها</h3>
+                        <p class="text-sm text-slate-300">رفع ملفات، روابط، نصوص، أو تسجيلات صوتية.</p>
+                    </div>
+                    <div onclick="goToStep('step-info-warning')" class="option-card p-5 rounded-lg">
+                        <h3 class="font-bold text-white">الاعتماد على معلوماتي العامة</h3>
+                        <p class="text-sm text-slate-300">للبدء مباشرة في أي موضوع دون مصادر خارجية.</p>
+                    </div>
+                    <div onclick="goToStep('step-search-prompt')" class="option-card p-5 rounded-lg">
+                        <h3 class="font-bold text-white">البحث وتجميع المعلومات</h3>
+                        <p class="text-sm text-slate-300">للبحث في الويب عن أحدث المعلومات حول موضوعك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Path: Info Warning -->
+        <div id="step-info-warning" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8 text-center">
+                 <h2 class="text-2xl font-semibold mb-4 text-white">تنبيه هام</h2>
+                 <p class="text-slate-300 mb-6">عند الاعتماد على معلوماتي العامة، قد تكون الإجابات منحازة أو قديمة بعض الشيء. للحصول على أحدث المعلومات وأكثرها دقة، يفضل دائماً البحث أو الاعتماد على مصادرك الخاصة.</p>
+                 <div class="flex justify-between">
+                    <button onclick="goToStep('step-1')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button>
+                    <button onclick="goToStep('step-3')" class="btn-primary font-bold py-2 px-6 rounded-lg">موافق، أكمل</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Path: Search Prompt -->
+         <div id="step-search-prompt" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8 text-center">
+                <h2 class="text-2xl font-semibold mb-4 text-white">البحث وتجميع المعلومات</h2>
+                <p class="text-slate-300 mb-6">لأقدم لك أفضل النتائج، يفضل أن تعطيني أمراً احترافياً وشاملاً. كلما كانت التفاصيل أكثر، كانت النتائج أدق.</p>
+                
+                <div class="mb-4">
+                    <p class="text-slate-400 mb-2">هل تريد رفع ملفات للمساعدة في البحث؟ (اختياري)</p>
+                    <div onclick="selectSearchFile(this)" class="option-card p-4 rounded-lg max-w-sm mx-auto">
+                        <h3 class="font-bold text-white">إضافة ملف</h3>
+                        <p class="text-sm text-slate-300">سيتم استخدام الملف كمرجع للبحث</p>
+                    </div>
+                    <p id="search-file-confirmation" class="hidden text-green-400 text-sm mt-2">تم إضافة الملف بنجاح!</p>
+                </div>
+
+                <textarea placeholder="مثال: ابحث عن أحدث استراتيجيات التسويق الرقمي لعام 2025 مع التركيز على الذكاء الاصطناعي، وقدم لي ملخصاً باللغة العربية بأسلوب مناسب لمدراء التسويق..." class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 text-white mb-6" rows="5"></textarea>
+                <div class="flex justify-between">
+                    <button onclick="goToStep('step-1')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button>
+                    <button onclick="processRequest('بحث شامل', 'step-3')" class="btn-primary font-bold py-2 px-6 rounded-lg">ابحث الآن</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Step 2: Input Source -->
+        <div id="step-2" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">الخطوة 1: أدخل المحتوى الدراسي</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div onclick="selectInput('ملف', this)" class="option-card p-6 rounded-lg flex items-center space-x-4 space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-blue-400"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                        <div><h3 class="font-bold text-white">رفع ملف</h3><p class="text-sm text-slate-300">PDF, Word, Txt</p></div>
+                    </div>
+                    <div onclick="selectInput('رابط', this)" class="option-card p-6 rounded-lg flex items-center space-x-4 space-x-reverse">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-green-400"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72"></path></svg>
+                        <div><h3 class="font-bold text-white">إضافة رابط</h3><p class="text-sm text-slate-300">مقالات, يوتيوب</p></div>
+                    </div>
+                    <div onclick="selectInput('نص', this)" class="option-card p-6 rounded-lg flex items-center space-x-4 space-x-reverse">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-yellow-400"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        <div><h3 class="font-bold text-white">لصق نص</h3><p class="text-sm text-slate-300">محتوى منسوخ</p></div>
+                    </div>
+                    <div onclick="selectInput('صوت', this)" class="option-card p-6 rounded-lg flex items-center space-x-4 space-x-reverse">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-purple-400"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
+                        <div><h3 class="font-bold text-white">تسجيل صوتي</h3><p class="text-sm text-slate-300">محاضرة مباشرة</p></div>
+                    </div>
+                </div>
+                <div id="source-confirmation" class="hidden mt-6 bg-slate-800/50 p-4 rounded-lg text-center"><p class="mb-3 text-green-400">تمت إضافة المصدر بنجاح! هل تريد إضافة المزيد؟</p><div class="flex justify-center gap-4"><button onclick="addAnotherSource()" class="btn-secondary font-bold py-2 px-6 rounded-lg">نعم، أضف آخر</button><button onclick="goToStep('step-3')" class="btn-primary font-bold py-2 px-6 rounded-lg">لا، تابع للخطوة التالية</button></div></div>
+            </div>
+        </div>
+
+        <!-- Step 3: Interaction Hub -->
+        <div id="step-3" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">الخطوة 2: اختر طريقة المساعدة</h2>
+                <div class="space-y-4">
+                    <div onclick="selectMainPath('ذاكر معي')" class="option-card p-5 rounded-lg">
+                        <h3 class="font-bold text-white">ذاكر معي <span class="tool-tag">ChatGPT / Gemini</span></h3>
+                        <p class="text-sm text-slate-300">لشرح تفاعلي وطلب مهام مركبة.</p>
+                    </div>
+                     <div onclick="selectMainPath('يلا نلخص')" class="option-card p-5 rounded-lg">
+                        <h3 class="font-bold text-white">يلا نلخص <span class="tool-tag">تلخيص سريع</span></h3>
+                        <p class="text-sm text-slate-300">للحصول على ملخص سريع أو شامل بأسلوبك.</p>
+                    </div>
+                    <div onclick="selectMainPath('تحدث مع مصادرك')" class="option-card p-5 rounded-lg">
+                        <h3 class="font-bold text-white">تحدث مع مصادرك <span class="tool-tag">NotebookLM</span></h3>
+                        <p class="text-sm text-slate-300">اطرح أسئلة محددة واكتشف إمكانيات أخرى.</p>
+                    </div>
+                    <div onclick="selectMainPath('خريطة ذهنية')" class="option-card p-5 rounded-lg">
+                        <h3 class="font-bold text-white">خريطة ذهنية <span class="tool-tag">Mapify / NotebookLM</span></h3>
+                        <p class="text-sm text-slate-300">لتحويل أفكارك إلى خريطة بصرية.</p>
+                    </div>
+                </div>
+                 <div class="mt-8 text-center"><button onclick="goToStep('step-1')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button></div>
+            </div>
+        </div>
+        
+        <!-- Path: Mindmap Tool Choice -->
+        <div id="step-mindmap-tools" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">اختر أداة الخريطة الذهنية</h2>
+                <div class="flex gap-4">
+                    <button onclick="processRequest('خريطة ذهنية - NotebookLM', 'step-success')" class="option-card w-full p-4 rounded-lg text-center font-bold">NotebookLM</button>
+                    <button onclick="processRequest('خريطة ذهنية - Mapify', 'step-success')" class="option-card w-full p-4 rounded-lg text-center font-bold">Mapify</button>
+                </div>
+                <div class="mt-8 text-center"><button onclick="goToStep('step-3')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button></div>
+            </div>
+        </div>
+
+        <!-- Path: Study Prompt -->
+        <div id="step-study-prompt" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8 text-center">
+                <h2 class="text-2xl font-semibold mb-4 text-white">المذاكرة التفاعلية</h2>
+                <p class="text-slate-300 mb-6">اديني امر احترافي يفضل عشان اقدر اذاكر معاك وافيدك بالشكل اللي انت محتاجه فعلا.</p>
+                <textarea id="study-prompt-textarea" placeholder="مثال: لخص لي المحتوى على شكل نقاط، ثم اشرح لي المصطلحات الصعبة، وأخيراً جهز لي اختباراً قصيراً..." class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 text-white mb-6" rows="4"></textarea>
+                <div class="flex justify-between items-center">
+                    <button onclick="goToStep('step-3')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button>
+                    <div class="flex items-center gap-4">
+                        <button onclick="goToStep('step-summarization-journey')" class="btn-secondary font-bold py-2 px-6 rounded-lg">أو يلا نلخص</button>
+                        <button onclick="processRequest('أمر مذاكرة', 'step-5')" class="btn-primary font-bold py-2 px-6 rounded-lg">يلا نبدأ المذاكرة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Path: Summarization Journey -->
+        <div id="step-summarization-journey" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">رحلة التلخيص</h2>
+                <div class="space-y-6">
+                    <div>
+                        <label class="font-semibold block mb-2">1. ما مدى سرعة التلخيص؟</label>
+                        <div class="flex gap-4"><button class="option-card w-full p-3 rounded-lg" onclick="selectSummaryOption('speed', 'سريع', this)">سريع</button><button class="option-card w-full p-3 rounded-lg" onclick="selectSummaryOption('speed', 'شامل', this)">شامل</button></div>
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-2">2. ما هو أسلوب التلخيص المفضل؟</label>
+                        <div class="space-y-3">
+                            <div class="option-card p-3 rounded-lg" onclick="selectSummaryOption('style', 'أسلوبي الخاص', this)"><h4 class="font-bold">أسلوبي الخاص <span class="tool-tag">ChatGPT / Gemini</span></h4><p class="text-xs text-slate-300">استخدام أسلوبك المحفوظ مسبقًا.</p></div>
+                            <div class="option-card p-3 rounded-lg" onclick="selectSummaryOption('style', 'أمر مباشر', this)"><h4 class="font-bold">أمر مباشر</h4><p class="text-xs text-slate-300">أعطني تعليماتك الخاصة.</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="command-input-container" class="hidden mt-4">
+                    <textarea id="summary-command-textarea" placeholder="اكتب أمرك هنا..." class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 text-white" rows="3"></textarea>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="goToStep('step-3')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button>
+                    <button id="process-summary-btn" onclick="processRequest('تلخيص', 'step-5')" class="btn-primary font-bold py-2 px-6 rounded-lg opacity-50" disabled>لخص الآن</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Path: Chat Style -->
+        <div id="step-chat-style" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">تحديد أسلوب المحادثة</h2>
+                <p class="text-center text-slate-400 mb-6">أولاً، حدد الأسلوب الذي تفضل أن أتحدث به معك.</p>
+                <div class="space-y-4">
+                    <div id="chat-style-options" class="p-4 bg-slate-800/50 rounded-lg">
+                        <label class="font-semibold block mb-2">أسلوب المحادثة:</label>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="selectChatOption(this, 'style')" class="option-card flex-grow p-3 rounded-lg selected">Default</button>
+                            <button onclick="selectChatOption(this, 'style')" class="option-card flex-grow p-3 rounded-lg">Analyst</button>
+                            <button onclick="selectChatOption(this, 'style')" class="option-card flex-grow p-3 rounded-lg">Guide</button>
+                            <button onclick="selectChatOption(this, 'style')" class="option-card flex-grow p-3 rounded-lg">Custom</button>
+                        </div>
+                    </div>
+                    <div id="chat-length-options" class="p-4 bg-slate-800/50 rounded-lg">
+                        <label class="font-semibold block mb-2">طول الرد:</label>
+                         <div class="flex flex-wrap gap-3">
+                            <button onclick="selectChatOption(this, 'length')" class="option-card flex-grow p-3 rounded-lg selected">Default</button>
+                            <button onclick="selectChatOption(this, 'length')" class="option-card flex-grow p-3 rounded-lg">Longer</button>
+                            <button onclick="selectChatOption(this, 'length')" class="option-card flex-grow p-3 rounded-lg">Shorter</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="goToStep('step-3')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button>
+                    <button onclick="processRequest('تحديد الأسلوب', 'step-chat-options')" class="btn-primary font-bold py-2 px-6 rounded-lg">التالي</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Path: Chat Options -->
+        <div id="step-chat-options" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">تحدث مع مصادرك (NotebookLM)</h2>
+                 <p class="text-center text-slate-400 mb-6">الآن، كيف يمكنني مساعدتك؟</p>
+                <div class="space-y-3">
+                    <div class="option-card p-4 rounded-lg text-center" onclick="processRequest('سؤال معين', 'step-5')">عندك سؤال؟</div>
+                    <div class="option-card p-4 rounded-lg text-center" onclick="processRequest('اسكريبت', 'step-5')">عاوز اسكريبت</div>
+                    <div class="option-card p-4 rounded-lg text-center" onclick="goToSummarizationFromChat()">تلخيص</div>
+                </div>
+                <div class="mt-6 border-t border-slate-700 pt-6 text-center">
+                     <button onclick="goToStep('step-notebooklm-discover')" class="btn-primary w-full font-bold py-3 px-6 rounded-lg">اكتشف باقي إمكانياته</button>
+                </div>
+                <div class="mt-4 text-center"><button onclick="goToStep('step-chat-style')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button></div>
+            </div>
+        </div>
+        
+        <!-- Path: NotebookLM Discover Options -->
+        <div id="step-notebooklm-discover" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">إمكانيات NotebookLM الإضافية</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="option-card p-4 rounded-lg text-center" onclick="processRequest('خريطة ذهنية', 'step-5')">خريطة ذهنية</div>
+                    <div class="option-card p-4 rounded-lg text-center" onclick="processRequest('دليل دراسي', 'step-5')">دليل دراسي</div>
+                    <div class="option-card p-4 rounded-lg text-center" onclick="goToStep('step-audio-options')">ملخص صوتي مخصص</div>
+                    <div class="option-card p-4 rounded-lg text-center" onclick="goToStep('step-video-options')">فيديو مخصص</div>
+                    <div class="option-card p-4 rounded-lg text-center" onclick="processRequest('أسئلة وإجابات', 'step-5')">أسئلة وإجابات (Flash Cards)</div>
+                </div>
+                 <div class="mt-8 text-center"><button onclick="goToStep('step-chat-options')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button></div>
+            </div>
+        </div>
+        
+        <!-- Path: Audio Options -->
+        <div id="step-audio-options" class="hidden animate-slide-in-up">
+             <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">تخصيص الملخص الصوتي</h2>
+                <p class="text-center text-slate-400 mb-6">اختر الفورمات المناسب لك:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="option-card p-3 rounded-lg text-center" onclick="processRequest('ملخص صوتي - Deep Dive', 'step-5')"><h4 class="font-bold">Deep Dive</h4><p class="text-xs text-slate-300">شرح تفصيلي وعميق</p></div>
+                    <div class="option-card p-3 rounded-lg text-center" onclick="processRequest('ملخص صوتي - Brief', 'step-5')"><h4 class="font-bold">Brief</h4><p class="text-xs text-slate-300">ملخص سريع وموجز</p></div>
+                    <div class="option-card p-3 rounded-lg text-center" onclick="processRequest('ملخص صوتي - Critique', 'step-5')"><h4 class="font-bold">Critique</h4><p class="text-xs text-slate-300">مراجعة خبير ونقد بنّاء</p></div>
+                    <div class="option-card p-3 rounded-lg text-center" onclick="processRequest('ملخص صوتي - Debate', 'step-5')"><h4 class="font-bold">Debate</h4><p class="text-xs text-slate-300">مناقشة بين وجهتي نظر</p></div>
+                </div>
+                <div class="mt-8 text-center"><button onclick="goToStep('step-notebooklm-discover')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button></div>
+            </div>
+        </div>
+
+        <!-- Path: Video Options -->
+        <div id="step-video-options" class="hidden animate-slide-in-up">
+             <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">تخصيص الفيديو</h2>
+                <div class="space-y-4">
+                    <div><label class="font-semibold block mb-2">الأسلوب:</label><input type="text" placeholder="مثال: تعليمي، وثائقي، شيق..." class="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white"></div>
+                    <div><label class="font-semibold block mb-2">اللغة:</label><input type="text" placeholder="العربية" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white"></div>
+                    <div><label class="font-semibold block mb-2">الطول (بالدقائق):</label><input type="number" placeholder="5" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white"></div>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="goToStep('step-notebooklm-discover')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button>
+                    <button onclick="processRequest('فيديو مخصص', 'step-5')" class="btn-primary font-bold py-2 px-6 rounded-lg">أنشئ الفيديو</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Final Format Choice -->
+        <div id="step-5" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">كيف تحب عرض معلوماتك؟</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div onclick="goToStep('step-6')" class="option-card p-6 rounded-lg text-center"><h3 class="font-bold text-white text-lg">مستند</h3><p class="text-sm text-slate-300">للمذاكرة، التعديل، والإضافة.</p></div>
+                    <div onclick="goToStep('step-presentation-options')" class="option-card p-6 rounded-lg text-center"><h3 class="font-bold text-white text-lg">عرض تقديمي</h3><p class="text-sm text-slate-300">تحويل الملخص إلى شرائح.</p></div>
+                    <div onclick="goToStep('step-webapp-prompt')" class="option-card p-6 rounded-lg text-center"><h3 class="font-bold text-white text-lg">موقع إلكتروني</h3><p class="text-sm text-slate-300">إنشاء صفحة ويب بسيطة.</p></div>
+                    <div onclick="goToStep('step-webapp-prompt')" class="option-card p-6 rounded-lg text-center"><h3 class="font-bold text-white text-lg">تطبيق</h3><p class="text-sm text-slate-300">إنشاء واجهة تطبيق تفاعلية.</p></div>
+                </div>
+                <div class="mt-8 text-center"><button onclick="goToStep('step-3')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button></div>
+            </div>
+        </div>
+
+        <!-- Path: Presentation Options -->
+        <div id="step-presentation-options" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">تخصيص العرض التقديمي</h2>
+                <div class="space-y-4">
+                    <div><label class="font-semibold block mb-2">حجم المحتوى:</label><select class="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white"><option>مختصر</option><option>متوازن</option><option>تفصيلي</option></select></div>
+                    <div><label class="font-semibold block mb-2">اللغة:</label><input type="text" placeholder="العربية" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white"></div>
+                    <div><label class="font-semibold block mb-2">عدد الشرائح:</label><input type="number" placeholder="10" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white"></div>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="goToStep('step-5')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button>
+                    <button onclick="processRequest('عرض تقديمي', 'step-6')" class="btn-primary font-bold py-2 px-6 rounded-lg">أنشئ العرض</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Path: Web/App Prompt -->
+        <div id="step-webapp-prompt" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-6 text-white text-center">موقع أو تطبيق</h2>
+                <p class="text-center text-slate-300 mb-6">أعطني أمراً احترافياً يصف كيف تريد تصميم ووظائف الموقع/التطبيق.</p>
+                <textarea placeholder="مثال: أريد موقعاً من صفحة واحدة لعرض الملخص، مع قسم للأسئلة الشائعة وخريطة ذهنية تفاعلية..." class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 text-white mb-6" rows="5"></textarea>
+                <div class="flex justify-between">
+                    <button onclick="goToStep('step-5')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button>
+                    <button onclick="processRequest('موقع/تطبيق', 'step-success')" class="btn-primary font-bold py-2 px-6 rounded-lg">نفذ الأمر</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Step 6: Document Workspace -->
+        <div id="step-6" class="hidden animate-slide-in-up">
+             <div class="step-card rounded-xl p-8">
+                <h2 class="text-2xl font-semibold mb-4 text-white">مساحة عمل المستند</h2>
+                <div class="bg-slate-800 p-4 rounded-lg mb-6 max-h-60 overflow-y-auto"><h3 class="font-bold mb-2">المحتوى الأساسي:</h3><p class="text-sm text-slate-300">تمت معالجة طلبك بنجاح. هذا هو المحتوى الذي تم إنشاؤه بناءً على اختياراتك...</p></div>
+                <h3 class="text-lg font-semibold text-white mb-4">تطوير المستند:</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <button class="option-card p-3 rounded-lg text-center text-sm">أضف انفوغرافيك</button>
+                    <button class="option-card p-3 rounded-lg text-center text-sm">أضف خريطة ذهنية</button>
+                    <button class="option-card p-3 rounded-lg text-center text-sm">عدّل بأسلوبي الخاص</button>
+                    <button class="option-card p-3 rounded-lg text-center text-sm">أضف من Drive</button>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="goToStep('step-5')" class="btn-secondary font-bold py-2 px-6 rounded-lg">رجوع</button>
+                    <div class="flex gap-4">
+                        <button onclick="showJourneySummary()" class="btn-secondary font-bold py-2 px-6 rounded-lg">تحميل ملخص الرحلة</button>
+                        <button onclick="goToStep('step-welcome')" class="btn-primary font-bold py-2 px-6 rounded-lg">ابدأ من جديد</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="step-loading" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8 text-center"><div class="flex justify-center items-center mb-4"><div class="loader"></div></div><h2 id="loading-text" class="text-xl font-semibold text-white">لحظات من فضلك...</h2><p class="text-slate-400">يقوم الذكاء الاصطناعي بتنفيذ طلبك الآن.</p></div>
+        </div>
+        
+        <!-- Path: Success Screen -->
+        <div id="step-success" class="hidden animate-slide-in-up">
+            <div class="step-card rounded-xl p-8 text-center">
+                <div class="flex justify-center mb-4">
+                    <svg class="w-16 h-16 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-semibold mb-4 text-white">تم بنجاح!</h2>
+                <p id="success-message" class="text-slate-300 mb-8">طلبك جاهز الآن.</p>
+                <div class="flex justify-center gap-4">
+                    <button onclick="showJourneySummary()" class="btn-secondary font-bold py-2 px-6 rounded-lg">تحميل ملخص الرحلة</button>
+                    <button onclick="goToStep('step-welcome')" class="btn-primary font-bold py-2 px-6 rounded-lg">ابدأ من جديد</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Footer -->
+        <footer class="text-center mt-8 animate-fade-in text-slate-500 text-sm">
+            <p>تم تطويره بواسطة محمود حرب</p>
+            <p class="font-bold text-slate-400 mt-1">خليك دايما Smarter With Ai</p>
+        </footer>
+    </div>
+
+    <script>
+        let currentStepId = 'step-welcome';
+        let summaryOptions = { speed: null, style: null };
+        let userJourney = {
+            startPath: '',
+            sources: 0,
+            sourceTypes: [],
+            mainPath: '',
+            studyPrompt: '',
+            summaryCommand: '',
+            chatStyle: { style: 'Default', length: 'Default' },
+            choices: []
+        };
+
+        function goToStep(targetStepId) {
+            if (document.getElementById(currentStepId)) {
+                document.getElementById(currentStepId).classList.add('hidden');
+            }
+            if (document.getElementById(targetStepId)) {
+                document.getElementById(targetStepId).classList.remove('hidden');
+            }
+            currentStepId = targetStepId;
+            if (targetStepId === 'step-welcome') {
+                // Reset journey
+                userJourney = { startPath: '', sources: 0, sourceTypes: [], mainPath: '', studyPrompt: '', summaryCommand: '', chatStyle: { style: 'Default', length: 'Default' }, choices: [] };
+                summaryOptions = { speed: null, style: null };
+                 // Add this reset logic for the search file button
+                const searchFileBtn = document.querySelector('#step-search-prompt .option-card');
+                if(searchFileBtn) {
+                    searchFileBtn.classList.remove('selected');
+                    searchFileBtn.innerHTML = `<h3 class="font-bold text-white">إضافة ملف</h3><p class="text-sm text-slate-300">سيتم استخدام الملف كمرجع للبحث</p>`;
+                }
+                document.getElementById('search-file-confirmation').classList.add('hidden');
+            }
+        }
+
+        function selectInput(type, element) {
+            userJourney.sources++;
+            if (!userJourney.sourceTypes.includes(type)) {
+                userJourney.sourceTypes.push(type);
+            }
+            document.querySelector('#source-confirmation p').innerText = `تمت إضافة ${userJourney.sources} مصادر بنجاح! هل تريد إضافة المزيد؟`;
+
+            const container = element.parentElement;
+            container.querySelectorAll('.option-card').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('source-confirmation').classList.remove('hidden');
+        }
+        
+        function addAnotherSource() {
+            document.getElementById('source-confirmation').classList.add('hidden');
+            document.querySelectorAll('#step-2 .option-card').forEach(el => el.classList.remove('selected'));
+        }
+
+        function selectMainPath(path) {
+            userJourney.mainPath = path;
+            if (path === 'ذاكر معي') {
+                goToStep('step-study-prompt');
+            } else if (path === 'تحدث مع مصادرك') {
+                goToStep('step-chat-style');
+            } else if (path === 'يلا نلخص') {
+                goToStep('step-summarization-journey');
+            } else if (path === 'خريطة ذهنية') {
+                goToStep('step-mindmap-tools');
+            }
+        }
+        
+        function selectSummaryOption(type, value, element) {
+            summaryOptions[type] = value;
+            
+            const parent = element.parentElement;
+            parent.querySelectorAll('.option-card').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+
+            if (type === 'style' && value === 'أمر مباشر') {
+                document.getElementById('command-input-container').classList.remove('hidden');
+            } else if (type === 'style') {
+                 document.getElementById('command-input-container').classList.add('hidden');
+            }
+
+            if (summaryOptions.speed && summaryOptions.style) {
+                const btn = document.getElementById('process-summary-btn');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }
+        }
+
+        function selectChatOption(element, type) {
+            userJourney.chatStyle[type] = element.innerText;
+            const parentContainerId = type === 'style' ? 'chat-style-options' : 'chat-length-options';
+            const parent = document.getElementById(parentContainerId);
+            parent.querySelectorAll('.option-card').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function goToSummarizationFromChat() {
+            userJourney.choices.push('تلخيص');
+            goToStep('step-summarization-journey');
+        }
+        
+        function selectSearchFile(element) {
+            element.classList.add('selected');
+            element.innerHTML = `<h3 class="font-bold text-white">تم إضافة الملف</h3>`;
+            document.getElementById('search-file-confirmation').classList.remove('hidden');
+            if (!userJourney.sourceTypes.includes('ملف مرجعي للبحث')) {
+                userJourney.sourceTypes.push('ملف مرجعي للبحث');
+                userJourney.sources++;
+            }
+        }
+        
+        function processRequest(choice, targetStepId) {
+            // Capture specific text inputs before processing
+            if (currentStepId === 'step-study-prompt') {
+                userJourney.studyPrompt = document.getElementById('study-prompt-textarea').value;
+            }
+            if (currentStepId === 'step-summarization-journey' && summaryOptions.style === 'أمر مباشر') {
+                 userJourney.summaryCommand = document.getElementById('summary-command-textarea').value;
+            }
+
+            userJourney.choices.push(choice);
+            
+            if (targetStepId === 'step-success') {
+                document.getElementById('success-message').innerText = `ال${choice} جاهز الآن.`;
+            }
+            
+            document.getElementById('loading-text').innerText = 'لحظات من فضلك...';
+             goToStep('step-loading'); 
+             setTimeout(() => goToStep(targetStepId), 2000);
+        }
+
+        function showJourneySummary() {
+            let pathDetails = '';
+            if (userJourney.mainPath === 'ذاكر معي') {
+                pathDetails = `\n  - أمر المذاكرة: "${userJourney.studyPrompt || 'لم يحدد'}"`;
+            } else if (userJourney.mainPath === 'يلا نلخص') {
+                let styleDetail = summaryOptions.style === 'أمر مباشر' ? `أمر مباشر ("${userJourney.summaryCommand || 'لم يحدد'}")` : 'أسلوبي الخاص';
+                pathDetails = `\n  - نوع التلخيص: ${summaryOptions.speed}\n  - أسلوب التلخيص: ${styleDetail}`;
+            } else if (userJourney.mainPath === 'تحدث مع مصادرك') {
+                pathDetails = `\n  - أسلوب المحادثة: ${userJourney.chatStyle.style}\n  - طول الرد: ${userJourney.chatStyle.length}`;
+            }
+
+            const summary = `
+ملخص رحلتك:
+ـــــــــــــــــــــــــــــــــ
+- بداية الرحلة: ${userJourney.startPath || 'معي مصادر'}
+- المصادر: ${userJourney.sources > 0 ? `${userJourney.sources} (${userJourney.sourceTypes.join(', ')})` : 'لا يوجد'}
+- المسار الرئيسي: ${userJourney.mainPath}
+- تفاصيل المسار:${pathDetails}
+- تسلسل الاختيارات: ${userJourney.choices.join(' ← ')}
+ـــــــــــــــــــــــــــــــــ
+
+شكرا جدا لاستخدامك!
+خليك دايما Smarter With Ai
+            `;
+            alert(summary.trim());
+        }
+
+    </script>
+</body>
+</html>
+
